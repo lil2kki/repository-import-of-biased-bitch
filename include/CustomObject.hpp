@@ -175,12 +175,37 @@ namespace object_collab {
             return T::getObjectLabel();
         }
 
+        /// Sets the sprite of the object.
+        /// @param frame The sprite frame name to use.
+        void setSprite(geode::ZStringView frame) {
+            cocos2d::CCSprite::initWithSpriteFrameName(frame.c_str());
+        }
+
         /// Sets the detail sprite of the object.
         /// @param frame The sprite frame name to use.
         /// @param defaultColorID The default color ID given to the detail sprite.
         void setDetailSprite(geode::ZStringView frame, int defaultColorID = 1) {
             this->addCustomColorChild(frame.c_str());
             this->setDefaultSecondaryColorMode(defaultColorID);
+        }
+
+        /// Sets the glow sprite of the object.
+        /// @param frame The sprite frame name to use.
+        /// @param color The optional color, if set it will make the glow considered custom.
+        void setGlowSprite(geode::ZStringView frame, const std::optional<cocos2d::ccColor4B>& color = std::nullopt) {
+            this->createGlow(std::move(frame));
+            this->addCustomColorChild(frame);
+
+            if (color) {
+                this->m_customGlowColor = true;
+                this->m_cantColorGlow = false;
+
+                this->setGlowOpacity(color->a);
+                this->setGlowColor({ color->r, color->g, color->b });
+            } else {
+                this->m_customGlowColor = false;
+                this->m_cantColorGlow = true;
+            }
         }
 
         /// Creates a background object which copies all the properties of the instance, ensuring that triggers will treat it the same (This is how GD does it) and adds it to the PlayLayer.
@@ -239,25 +264,6 @@ namespace object_collab {
             backFrame->m_mainColorKeyIndex = this->m_mainColorKeyIndex;
 
             return backFrame;
-        }
-
-        /// Sets the glow sprite of the object.
-        /// @param frame The sprite frame name to use.
-        /// @param color The optional color, if set it will make the glow considered custom.
-        void setGlowSprite(geode::ZStringView frame, const std::optional<cocos2d::ccColor4B>& color = std::nullopt) {
-            this->createGlow(std::move(frame));
-            this->addCustomColorChild(frame);
-
-            if (color) {
-                this->m_customGlowColor = true;
-                this->m_cantColorGlow = false;
-
-                this->setGlowOpacity(color->a);
-                this->setGlowColor({ color->r, color->g, color->b });
-            } else {
-                this->m_customGlowColor = false;
-                this->m_cantColorGlow = true;
-            }
         }
 
         /// Sets the text shown on triggers based on the value of a property. This will be updated as the property changes.

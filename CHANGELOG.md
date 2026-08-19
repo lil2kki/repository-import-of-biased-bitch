@@ -1,5 +1,9 @@
 # Object-Collab Changelog
 
+## v0.6.0
+
+- Added a set sprite method for hot swapping sprites
+
 ## v0.5.5-beta.3
 
 - Fixed on close callbacks not being nullptr checked.

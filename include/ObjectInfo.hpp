@@ -152,6 +152,9 @@ namespace object_collab {
             /// @note This takes precedence over editor tab.
             /// @param customEditorTab The custom editor tab the object will be shown in.
             [[nodiscard]] Builder&& customEditorTab(std::string customEditorTab) &&;
+            /// @note Empty puts it at the front.
+            /// @param sprite The object sprite of the button to put it after.
+            [[nodiscard]] Builder&& afterEditorTabMenuItem(std::string sprite) &&;
             /// @note Default is EditorButtonColor::Aqua
             /// @param color The color to use as the background for the editor bar button.
             [[nodiscard]] Builder&& editorButtonColor(EditorButtonColor color) &&;
@@ -175,8 +178,9 @@ namespace object_collab {
         [[nodiscard]] std::string_view getID() const;
         [[nodiscard]] geode::ZStringView getSprite() const;
         [[nodiscard]] const ObjectConstruction& getConstruction() const;
-        [[nodiscard]] geode::ZStringView getCustomEditorTab() const;
         [[nodiscard]] EditorTab getEditorTab() const;
+        [[nodiscard]] geode::ZStringView getCustomEditorTab() const;
+        [[nodiscard]] geode::ZStringView getAfterEditorTabMenuItem() const;
         [[nodiscard]] EditorButtonColor getEditorButtonColor() const;
         [[nodiscard]] bool hasEditObject() const;
         [[nodiscard]] PopupOptions editObject(const Selected& selected) const;

@@ -7,16 +7,24 @@ EditButtonBar* ModEditButtonBar::create(CCArray* objects, CCPoint position, cons
     if (!ModEditorUI::getEarly() || !hasCreateItems || tab == 13) return EditButtonBar::create(objects, std::move(position), tab, hasCreateItems, columns, rows);
 
     const Register& objectRegister = ObjectAPI::getRegister();
-    CCObject* test = new CCObject();
-    CCArray* newObjects = CCArray::create();
+    std::vector<CreateMenuItem*> newObjects = CCArrayExt<CreateMenuItem>(objects).toVector();
 
     for (const auto& [key, info] : objectRegister) {
         if (static_cast<int>(info.getEditorTab()) == tab && info.getCustomEditorTab().empty()) {
-            newObjects->addObject(ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info.getEditorButtonColor())));
+            const ZStringView after = info.getAfterEditorTabMenuItem();
+            CreateMenuItem* createMenuItem = ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info.getEditorButtonColor()));
+
+            if (after.empty()) {
+                newObjects.insert(newObjects.begin(), createMenuItem);
+            } else {
+                const auto where = std::find_if(newObjects.begin(), newObjects.end(), [after](CreateMenuItem* item) {
+                    return item->m_spriteFileName == after;
+                });
+
+                newObjects.insert(where == newObjects.end() ? newObjects.begin() : where + 1, createMenuItem);
+            }
         }
     }
 
-    newObjects->addObjectsFromArray(objects);
-
-    return EditButtonBar::create(newObjects, std::move(position), tab, hasCreateItems, columns, rows);
+    return EditButtonBar::create(CCArrayExt(newObjects).inner(), std::move(position), tab, hasCreateItems, columns, rows);
 }

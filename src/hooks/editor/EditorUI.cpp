@@ -49,7 +49,18 @@ bool ModEditorUI::init(LevelEditorLayer* editorLayer) {
 
                 for (const auto& [_, info] : ObjectAPI::getModRegister(mod)) {
                     if (info->getCustomEditorTab() == tabID) {
-                        nodes.emplace_back(info->setupCreateMenuItem());
+                        const ZStringView after = info->getAfterEditorTabMenuItem();
+                        CreateMenuItem* createMenuItem = info->setupCreateMenuItem();
+
+                        if (after.empty()) {
+                            nodes.insert(nodes.begin(), createMenuItem);
+                        } else {
+                            const auto where = std::find_if(nodes.begin(), nodes.end(), [after](Ref<CCNode> node) {
+                                return reinterpret_cast<CreateMenuItem*>(node.data())->m_spriteFileName == after;
+                            });
+
+                            nodes.insert(where == nodes.end() ? nodes.begin() : where + 1, createMenuItem);
+                        }
                     }
                 }
 

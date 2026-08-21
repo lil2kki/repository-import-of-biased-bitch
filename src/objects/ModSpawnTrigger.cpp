@@ -170,5 +170,6 @@ $on_mod(Loaded) {
             .build())
         .editObject(ModSpawnTrigger::getEditObjectConfig)
         .editorTab(EditorTab::Triggers)
+        .afterEditorTabMenuItem("edit_eSpawnBtn_001.png")
         .build());
 }

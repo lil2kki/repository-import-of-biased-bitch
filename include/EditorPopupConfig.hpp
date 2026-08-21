@@ -105,7 +105,13 @@ namespace object_collab::editor_popup {
         ~ToggleMenu();
         [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] geode::ZStringView getTitle() const;
+        [[nodiscard]] bool hasOnValue() const;
+        void onValue(bool value, const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const ValueUpdateCallback<bool>& getOnValue() const;
         [[nodiscard]] ValueUpdateCallback<bool> releaseOnValue();
+        [[nodiscard]] bool hasCurrentValue() const;
+        [[nodiscard]] bool currentValue(const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const CurrentValueCallback<bool>& getCurrentValue() const;
         [[nodiscard]] CurrentValueCallback<bool> releaseCurrentValue();
         [[nodiscard]] bool getInverse() const;
     };
@@ -175,7 +181,13 @@ namespace object_collab::editor_popup {
         ~NumericMenu();
         [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] geode::ZStringView getTitle() const;
+        [[nodiscard]] bool hasOnValue() const;
+        void onValue(float value, const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const ValueUpdateCallback<float>& getOnValue() const;
         [[nodiscard]] ValueUpdateCallback<float> releaseOnValue();
+        [[nodiscard]] bool hasCurrentValue() const;
+        [[nodiscard]] float currentValue(const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const CurrentValueCallback<float>& getCurrentValue() const;
         [[nodiscard]] CurrentValueCallback<float> releaseCurrentValue();
         [[nodiscard]] geode::ZStringView getPlaceholder() const;
         [[nodiscard]] InputType getInputType() const;
@@ -231,7 +243,13 @@ namespace object_collab::editor_popup {
         ~InputMenu();
         [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] geode::ZStringView getTitle() const;
+        [[nodiscard]] bool hasOnValue() const;
+        void onValue(const std::string& value, const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const ValueUpdateCallback<const std::string&>& getOnValue() const;
         [[nodiscard]] ValueUpdateCallback<const std::string&> releaseOnValue();
+        [[nodiscard]] bool hasCurrentValue() const;
+        [[nodiscard]] std::string currentValue(const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const CurrentValueCallback<std::string>& getCurrentValue() const;
         [[nodiscard]] CurrentValueCallback<std::string> releaseCurrentValue();
         [[nodiscard]] geode::ZStringView getPlaceholder() const;
         [[nodiscard]] geode::ZStringView getAllowedChars() const;
@@ -294,8 +312,15 @@ namespace object_collab::editor_popup {
         ~EnumMenu();
         [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] geode::ZStringView getTitle() const;
+        [[nodiscard]] bool hasOnValue() const;
+        void onValue(const std::string& value, const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const ValueUpdateCallback<const std::string&>& getOnValue() const;
         [[nodiscard]] ValueUpdateCallback<const std::string&> releaseOnValue();
+        [[nodiscard]] bool hasCurrentValue() const;
+        [[nodiscard]] std::string currentValue(const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const CurrentValueCallback<std::string>& getCurrentValue() const;
         [[nodiscard]] CurrentValueCallback<std::string> releaseCurrentValue();
+        [[nodiscard]] bool hasValues() const;
         [[nodiscard]] const EnumValues& getValues() const;
         [[nodiscard]] EnumValues releaseValues();
     };
@@ -338,6 +363,9 @@ namespace object_collab::editor_popup {
         ~CustomValueMenu();
         [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] geode::ZStringView getTitle() const;
+        [[nodiscard]] bool hasFactory() const;
+        [[nodiscard]] cocos2d::CCMenu* factory(const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const CustomMenuFactory& getFactory() const;
         [[nodiscard]] CustomMenuFactory releaseFactory();
     };
 
@@ -436,6 +464,7 @@ namespace object_collab::editor_popup {
         [[nodiscard]] geode::AxisScaling getCrossAxisScaling() const;
         [[nodiscard]] bool getIgnoreInvisibleChildren() const;
         [[nodiscard]] const geode::Padding& getPadding() const;
+        [[nodiscard]] bool hasMenus() const;
         [[nodiscard]] std::span<std::unique_ptr<ValueMenu>> getMenus() const;
         [[nodiscard]] std::vector<std::unique_ptr<ValueMenu>> releaseMenus();
     };
@@ -524,14 +553,20 @@ namespace object_collab::editor_popup {
         [[nodiscard]] float getMinScale() const;
         [[nodiscard]] float getMaxScale() const;
         [[nodiscard]] const InfoPopup& getInfo() const;
+        [[nodiscard]] bool hasMenus() const;
         [[nodiscard]] std::span<std::unique_ptr<ValueMenu>> getMenus() const;
         [[nodiscard]] std::vector<std::unique_ptr<ValueMenu>> releaseMenus();
         [[nodiscard]] bool getTriggerToggles() const;
         [[nodiscard]] bool getNoMultiActivateToggle() const;
+        [[nodiscard]] bool hasLeftToggles() const;
         [[nodiscard]] std::span<std::unique_ptr<ToggleMenu>> getLeftToggles() const;
         [[nodiscard]] std::vector<std::unique_ptr<ToggleMenu>> releaseLeftToggles();
+        [[nodiscard]] bool hasRightToggles() const;
         [[nodiscard]] std::span<std::unique_ptr<ToggleMenu>> getRightToggles() const;
         [[nodiscard]] std::vector<std::unique_ptr<ToggleMenu>> releaseRightToggles();
+        [[nodiscard]] bool hasOnClose() const;
+        void onClose(cocos2d::CCObject* sender, const Selected& selected, geode::Popup* popup) const;
+        [[nodiscard]] const OnCloseCallback& getOnClose() const;
         [[nodiscard]] OnCloseCallback releaseOnClose();
     };
 

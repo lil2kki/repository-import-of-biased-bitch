@@ -14,7 +14,7 @@ namespace object_collab {
     using ObjectFactory = geode::Function<CustomObjectInterface*(ObjectInfo* info)>;
 
     enum class EditorTab {
-        /// Omits the entry entirely from the vanilla tabs. Good if you want to add it to a custom editor tab.
+        /// Omits the entry entirely from the vanilla tabs. Good if you want to add it manually to a custom editor tab.
         None = -1,
         Solids = 0,
         TransparentSolids = 1,
@@ -44,11 +44,13 @@ namespace object_collab {
         struct Impl;
 
         std::unique_ptr<Impl> m_impl;
+
+        QuickObject(std::unique_ptr<Impl> impl);
     public:
         class OBJC_API_DLL Builder {
             friend class QuickObject;
 
-            std::unique_ptr<QuickObject> m_config;
+            std::unique_ptr<Impl> m_impl;
 
             Builder();
         public:
@@ -72,9 +74,6 @@ namespace object_collab {
 
         QuickObject(QuickObject&& other) noexcept;
         QuickObject(const QuickObject& other) noexcept = delete;
-    private:
-        QuickObject();
-    public:
         ~QuickObject();
         [[nodiscard]] GameObjectType getObjectType() const;
         [[nodiscard]] ZLayer getDefaultZLayer() const;
@@ -85,11 +84,13 @@ namespace object_collab {
         struct Impl;
 
         std::unique_ptr<Impl> m_impl;
+
+        ComplexObject(std::unique_ptr<Impl> impl);
     public:
         class OBJC_API_DLL Builder {
             friend class ComplexObject;
 
-            std::unique_ptr<ComplexObject> m_config;
+            std::unique_ptr<Impl> m_impl;
 
             Builder();
         public:
@@ -110,12 +111,10 @@ namespace object_collab {
 
         ComplexObject(ComplexObject&& other) noexcept;
         ComplexObject(const ComplexObject& other) noexcept = delete;
-    private:
-        ComplexObject();
-    public:
         ~ComplexObject();
         [[nodiscard]] bool hasFactory() const;
         [[nodiscard]] CustomObjectInterface* factory(ObjectInfo* info) const;
+        [[nodiscard]] const ObjectFactory& getFactory() const;
         [[nodiscard]] const CustomProperties& getCustomProperties() const;
     };
 
@@ -126,11 +125,13 @@ namespace object_collab {
         struct Impl;
 
         std::unique_ptr<Impl> m_impl;
+
+        ObjectInfo(std::unique_ptr<Impl> impl);
     public:
         class OBJC_API_DLL Builder {
             friend class ObjectInfo;
 
-            std::unique_ptr<ObjectInfo> m_config;
+            std::unique_ptr<Impl> m_impl;
 
             Builder();
         public:
@@ -148,6 +149,9 @@ namespace object_collab {
             /// @note Default is EditorTab::Solids.
             /// @param editorTab The editor tab the object will be shown in.
             [[nodiscard]] Builder&& editorTab(EditorTab editorTab) &&;
+            /// @note This takes precedence over editor tab.
+            /// @param customEditorTab The custom editor tab the object will be shown in.
+            [[nodiscard]] Builder&& customEditorTab(std::string customEditorTab) &&;
             /// @note Default is EditorButtonColor::Aqua
             /// @param color The color to use as the background for the editor bar button.
             [[nodiscard]] Builder&& editorButtonColor(EditorButtonColor color) &&;
@@ -167,19 +171,19 @@ namespace object_collab {
 
         ObjectInfo(ObjectInfo&& other) noexcept;
         ObjectInfo(const ObjectInfo& other) noexcept = delete;
-    private:
-        ObjectInfo();
-    public:
         ~ObjectInfo();
         [[nodiscard]] std::string_view getID() const;
         [[nodiscard]] geode::ZStringView getSprite() const;
         [[nodiscard]] const ObjectConstruction& getConstruction() const;
+        [[nodiscard]] geode::ZStringView getCustomEditorTab() const;
         [[nodiscard]] EditorTab getEditorTab() const;
         [[nodiscard]] EditorButtonColor getEditorButtonColor() const;
         [[nodiscard]] bool hasEditObject() const;
         [[nodiscard]] PopupOptions editObject(const Selected& selected) const;
+        [[nodiscard]] const ObjectPopupFactory& getEditObject() const;
         [[nodiscard]] bool hasEditSpecial() const;
         [[nodiscard]] PopupOptions editSpecial(const Selected& selected) const;
+        [[nodiscard]] const ObjectPopupFactory& getEditSpecial() const;
         /// Creates a create menu item which can be used for custom editor tabs.
         /// @note Returns null if the EditorUI create hasn't been called yet or the object isn't registered yet.
         [[nodiscard]] CreateMenuItem* setupCreateMenuItem() const;

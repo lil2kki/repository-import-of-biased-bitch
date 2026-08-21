@@ -11,7 +11,7 @@ EditButtonBar* ModEditButtonBar::create(CCArray* objects, CCPoint position, cons
     CCArray* newObjects = CCArray::create();
 
     for (const auto& [key, info] : objectRegister) {
-        if (static_cast<int>(info.getEditorTab()) == tab) {
+        if (static_cast<int>(info.getEditorTab()) == tab && info.getCustomEditorTab().empty()) {
             newObjects->addObject(ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info.getEditorButtonColor())));
         }
     }

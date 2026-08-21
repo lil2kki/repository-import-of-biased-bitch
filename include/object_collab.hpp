@@ -4,10 +4,13 @@
 #include "CustomObject.hpp"
 #include "DetailsBuilder.hpp"
 #include "EditorPopupConfig.hpp"
+#include "EditorTabAPI.hpp"
 #include "ObjectAPI.hpp"
 #include "ObjectIDSwap.hpp"
 #include "ObjectInfo.hpp"
+#include "ObjectTraits.hpp"
 #include "Property.hpp"
+#include "TabInfo.hpp"
 
 #define CUSTOM_OBJECT_IMPLEMENT(sourceVar, type, customVar, ...) \
     if (sourceVar && sourceVar->m_objectID >= object_collab::ObjectAPI::getBaseCustomObjectID()) { \

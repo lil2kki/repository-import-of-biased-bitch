@@ -5,6 +5,8 @@
 namespace object_collab {
     /// A register which contains pairs of GD numeric object IDs and the associated object info.
     using Register = std::unordered_map<uint32_t, ObjectInfo>;
+    /// A register which contains pairs of GD numeric object IDs and the associated object info pointer.
+    using ModRegister = std::unordered_map<uint32_t, ObjectInfo*>;
 
     class OBJC_API_DLL ObjectAPI {
         static constexpr uint32_t BASE_CUSTOM_OBJECT_ID = 100000000;
@@ -12,6 +14,9 @@ namespace object_collab {
         /// Gets the object registry with all numeric ID & info pairs.
         /// @warning The register is not constant. All numeric IDs and the contents of the map are subject to change.
         [[nodiscard]] static const Register& getRegister();
+        /// Gets the object registry with all numeric ID & info pairs of a specific mod.
+        /// @warning The register is not constant. All numeric IDs and the contents of the map are subject to change.
+        [[nodiscard]] static const ModRegister& getModRegister(geode::Mod* mod = geode::Mod::get());
         /// Gets the inclusive base numeric ID constant used for custom object keys.
         [[nodiscard]] static constexpr uint32_t getBaseCustomObjectID() { return ObjectAPI::BASE_CUSTOM_OBJECT_ID; }
         /// Looks up the numeric ID of the given object ID. Returns std::nullopt if the object isn't registered.

@@ -13,11 +13,13 @@ namespace object_collab {
         struct Impl;
 
         std::unique_ptr<Impl> m_impl;
+
+        ObjectTraits(std::unique_ptr<Impl> impl);
     public:
         class OBJC_API_DLL Builder {
             friend class ObjectTraits;
 
-            std::unique_ptr<ObjectTraits> m_config;
+            std::unique_ptr<Impl> m_impl;
 
             Builder();
         public:
@@ -122,9 +124,6 @@ namespace object_collab {
 
         ObjectTraits(ObjectTraits&& other) noexcept;
         ObjectTraits(const ObjectTraits& other) noexcept = delete;
-    private:
-        ObjectTraits();
-    public:
         ~ObjectTraits();
         [[nodiscard]] GameObjectType getGameObjectType() const;
         [[nodiscard]] int getDefaultMainColorID() const;
@@ -144,8 +143,14 @@ namespace object_collab {
         [[nodiscard]] bool shouldNotHideAnimFreeze() const;
         [[nodiscard]] bool usesFreezeAnimation() const;
         [[nodiscard]] bool usesSpecialAnimation() const;
+        [[nodiscard]] bool hasPlayShineEffect() const;
         void playShineEffect(geode::Function<void()> original) const;
+        [[nodiscard]] const OnPlayShineEffect& getPlayShineEffect() const;
+        [[nodiscard]] bool hasControlIDCommand() const;
         void controlIDCommand(GJActionCommand command) const;
+        [[nodiscard]] const OnActionCommand& getControlIDCommand() const;
+        [[nodiscard]] bool hasObjectGroupCommand() const;
         void objectGroupCommand(GJActionCommand command) const;
+        [[nodiscard]] const OnActionCommand& getObjectGroupCommand() const;
     };
 }

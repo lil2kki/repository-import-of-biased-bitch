@@ -32,9 +32,7 @@ PopupOptions ModSpawnTrigger::getEditObjectConfig(const Selected& selected) {
                 applyValueToSelectedAndReport(selected, &ModSpawnTrigger::m_mod, value, &ModSpawnTrigger::checkMod);
             })
             .currentValue([](const Selected& selected, Popup* popup) {
-                std::string modID = getCommonValueOrDefault(selected, &ModSpawnTrigger::m_mod);
-
-                return ModSpawnTrigger::getModName(std::move(modID));
+                return ModSpawnTrigger::getModName(getCommonValueOrDefault(selected, &ModSpawnTrigger::m_mod));
             })
             .build())
         .menu(AxisLayoutMenu::builder()

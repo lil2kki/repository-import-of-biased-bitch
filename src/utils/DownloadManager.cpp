@@ -93,7 +93,7 @@ Future<Result<Value>> DownloadManager::resultGeodeRequest(const std::string_view
     co_return GEODE_CO_UNWRAP(co_await this->resultRequest(fmt::format("https://api.geode-sdk.org/v1/mods/{}{}", modID, path))).json();
 }
 
-Future<Result<WebResponse>> DownloadManager::resultRequest(std::string url, std::optional<geode::Function<void(const float)>> onProgress) {
+Future<Result<WebResponse>> DownloadManager::resultRequest(std::string url, std::optional<Function<void(const float)>> onProgress) {
     static const size_t RATE_LIMIT_AMOUNT = 25;
     static const size_t RATE_LIMIT_TIME = 1;
     bool shouldWait = false;

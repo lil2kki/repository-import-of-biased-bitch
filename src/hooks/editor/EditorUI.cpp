@@ -1,8 +1,10 @@
 #include "EditorUI.hpp"
 
-using namespace std::string_view_literals;
-using namespace object_collab::prelude;
+using namespace alpha;
+using namespace alpha::editor_tabs;
 using namespace geode::prelude;
+using namespace object_collab::prelude;
+using namespace std::string_view_literals;
 
 EditorUI* ModEditorUI::INSTANCE = nullptr;
 
@@ -30,6 +32,33 @@ bool ModEditorUI::init(LevelEditorLayer* editorLayer) {
             ->setCrossAxisScaling(AxisScaling::Fit)
             ->setGap(3));
         linkMenu->setPosition(this->getChildByID("position-slider")->getPosition() - ccp(0, 17));
+    }
+
+    for (const std::pair<Mod*, TabInfo>& tab : EditorTabAPI::getRegister()) {
+        CreateTabIcon createTabIcon = tab.second.hasCreateTabIcon() ? tab.second.getCreateTabIcon() : [mod = tab.first] {
+            return geode::createModLogo(mod);
+        };
+        ToggleTab toggleTab = tab.second.getToggleTab();
+        ReloadTab reloadTab = tab.second.getReloadTab();
+
+        editor_tabs::addTab(
+            tab.second.getTabID(),
+            editor_tabs::BUILD,
+            [mod = tab.first, tabID = tab.second.getTabID()] -> CCNode* {
+                std::vector<Ref<CCNode>> nodes;
+
+                for (const auto& [_, info] : ObjectAPI::getModRegister(mod)) {
+                    if (info->getCustomEditorTab() == tabID) {
+                        nodes.emplace_back(info->setupCreateMenuItem());
+                    }
+                }
+
+                return editor_tabs::createEditButtonBar(nodes);
+            },
+            std::move(createTabIcon),
+            std::move(toggleTab),
+            std::move(reloadTab)
+        );
     }
 
     return true;

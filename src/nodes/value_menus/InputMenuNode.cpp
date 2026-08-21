@@ -36,7 +36,7 @@ bool InputMenuNode::init(const Selected& selected, Popup* popup, InputMenu& inpu
     });
 
     if (allowedChars.size()) {
-        input->setFilter(inputMenu.getAllowedChars());
+        input->setFilter(std::move(allowedChars));
     }
 
     clearButton->setID("clear");

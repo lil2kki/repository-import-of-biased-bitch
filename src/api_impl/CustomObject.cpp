@@ -1,4 +1,5 @@
 #include <CustomObject.hpp>
+#include <ObjectAPI.hpp>
 #include <CustomLevelData.hpp>
 
 using namespace object_collab;

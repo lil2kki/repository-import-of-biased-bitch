@@ -1,5 +1,6 @@
 #include <alphalaneous.level-storage-api/include/LevelStorageAPI.hpp>
 #include <CustomLevelData.hpp>
+#include <ObjectAPI.hpp>
 
 using namespace alpha;
 using namespace matjson;

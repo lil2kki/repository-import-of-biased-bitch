@@ -7,13 +7,18 @@ using namespace geode::prelude;
 static uint32_t ID_OFFSET = 0;
 static Register REGISTER;
 static StringMap<uint32_t> LOOKUP_TABLE;
+static StringMap<ModRegister> MODS_REGISTER;
 
 const Register& ObjectAPI::getRegister() {
     return REGISTER;
 }
 
+const ModRegister& ObjectAPI::getModRegister(Mod* mod) {
+    return MODS_REGISTER[mod->getID()];
+}
+
 std::optional<uint32_t> ObjectAPI::getCustomObjectNumericID(std::string_view objectID) {
-    if (const auto& entry = LOOKUP_TABLE.find(objectID); entry != LOOKUP_TABLE.end()) {
+    if (const auto entry = LOOKUP_TABLE.find(objectID); entry != LOOKUP_TABLE.end()) {
         return entry->second;
     } else {
         return std::nullopt;
@@ -21,7 +26,7 @@ std::optional<uint32_t> ObjectAPI::getCustomObjectNumericID(std::string_view obj
 }
 
 std::optional<std::string_view> ObjectAPI::getCustomObjectID(int numericID) {
-    if (const auto& entry = REGISTER.find(numericID); entry != REGISTER.end()) {
+    if (const auto entry = REGISTER.find(numericID); entry != REGISTER.end()) {
         return entry->second.getID();
     } else {
         return std::nullopt;
@@ -63,17 +68,19 @@ void ObjectAPI::registerObject(ObjectInfo info, Mod* mod) {
     LOOKUP_TABLE.emplace(id, numericID);
     CCTextureCache::get()->addImage(info.getSprite().c_str(), false);
     ObjectToolbox::sharedState()->m_allKeys.emplace(numericID, info.getSprite().c_str());
-    REGISTER.emplace(numericID, std::move(info));
+    MODS_REGISTER[modID].emplace(numericID, &REGISTER.emplace(numericID, std::move(info)).first->second);
 }
 
 bool ObjectAPI::unregisterObject(std::string_view objectID) {
-    if (const std::optional<uint32_t> numericID = ObjectAPI::getCustomObjectNumericID(objectID)) {
-        ObjectToolbox* objToolbox = ObjectToolbox::sharedState();
-
-        objToolbox->m_allKeys.erase(objToolbox->m_allKeys.find(numericID.value()));
+    if (const std::optional<uint32_t> optionalNumericID = ObjectAPI::getCustomObjectNumericID(objectID)) {
+        const uint32_t numericID = optionalNumericID.value();
+        gd::map<int, gd::string>& objectToolboxKeys = ObjectToolbox::sharedState()->m_allKeys;
+        ModRegister& modRegister = MODS_REGISTER[std::string(objectID.substr(0, objectID.find('/')))];
 
         return LOOKUP_TABLE.erase(LOOKUP_TABLE.find(objectID)) != LOOKUP_TABLE.end() &&
-            REGISTER.erase(REGISTER.find(numericID.value())) != REGISTER.end();
+            modRegister.erase(modRegister.find(numericID)) != modRegister.end() &&
+            REGISTER.erase(REGISTER.find(numericID)) != REGISTER.end() &&
+            objectToolboxKeys.erase(objectToolboxKeys.find(numericID)) != objectToolboxKeys.end();
     } else {
         return false;
     }

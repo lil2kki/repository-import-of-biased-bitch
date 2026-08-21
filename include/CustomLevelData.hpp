@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ObjectAPI.hpp"
+#include "ObjectInfo.hpp"
 
 namespace object_collab {
     /// A map of numeric IDs and the associated object info.

@@ -49,7 +49,7 @@ namespace object_collab {
         virtual void postPlayLayerInit() = 0;
         virtual void collidedByPlayer(PlayerObject* player) = 0;
         virtual bool updateProperty(size_t property, std::string_view value) = 0;
-        virtual GameObject* getGameObject() = 0;
+        [[nodiscard]] virtual GameObject* getGameObject() = 0;
         [[nodiscard]] virtual std::vector<std::string> getObjectDetails() = 0;
         // ---- WARNING! DO NOT ADD ANY NEW VIRTUALS BETWEEN MAJOR RELEASES ----
 

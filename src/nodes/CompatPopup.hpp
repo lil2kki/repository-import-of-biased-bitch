@@ -13,17 +13,17 @@ class CompatPopup : public PopupExtra {
         Missing
     };
 public:
-    static CompatPopup* create(geode::Function<void()> callback);
+    static CompatPopup* create(CCLayer* levelContainerLayer, geode::Function<void()> callback);
 private:
-    static CurrentModState getModState();
-
     const CurrentModState m_state;
     geode::Function<void()> m_callback;
+    CCLayer* m_levelContainerLayer;
 
-    CompatPopup(geode::Function<void()> callback);
+    CompatPopup(CCLayer* levelContainerLayer, geode::Function<void()> callback);
     bool init() override;
     cocos2d::CCNode* getModLogo(std::string modID, geode::Mod* mod);
     void onFix();
     void closeWithEnabled();
     void onClose(cocos2d::CCObject* object) override;
+    CurrentModState getModState(CCLayer* levelContainerLayer);
 };

@@ -11,7 +11,7 @@ void ModEditLevelLayer::onEdit(CCObject* sender) {
 
         EditLevelLayer::onEdit(sender);
     } else {
-        CompatPopup::create([this, sender]() {
+        CompatPopup::create(this, [this, sender]() {
             skipCheck = true;
 
             EditLevelLayer::onEdit(sender);
@@ -27,7 +27,7 @@ void ModEditLevelLayer::onPlay(CCObject* sender) {
 
         EditLevelLayer::onPlay(sender);
     } else {
-        CompatPopup::create([this, sender]() {
+        CompatPopup::create(this, [this, sender]() {
             skipCheck = true;
 
             EditLevelLayer::onPlay(sender);

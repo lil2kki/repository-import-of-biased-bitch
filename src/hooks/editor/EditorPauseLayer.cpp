@@ -45,7 +45,7 @@ void ModEditorPauseLayer::saveLevel() {
     }
 
     if (customObjects.empty()) {
-        CustomLevelData::clear(m_editorLayer);
+        alpha::level_storage::getSaveContainer(m_editorLayer, Mod::get()).clear();
     } else {
         CustomLevelData::save(m_editorLayer, customObjects);
     }

@@ -2,7 +2,11 @@
 
 ## v0.6.0
 
-- Added a set sprite method for hot swapping sprites
+- Added a set sprite method for hot swapping sprites.
+- Added editor tab anchors to position objects in the tab.
+- Added custom tab support.
+- Added object templates.
+- Reworked custom object info.
 
 ## v0.5.5-beta.3
 

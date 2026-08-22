@@ -4,7 +4,7 @@ using namespace object_collab::prelude;
 using namespace geode::prelude;
 
 void ModLevelEditorLayer::createObjectsFromSetup(gd::string& setup) {
-    const CustomLevelData& customLevelData = CustomLevelData::get().isDefaulted() ? CustomLevelData::load(this) : CustomLevelData::get();
+    const CustomLevelData& customLevelData = CustomLevelData::load(this);
 
     for (const std::string_view object : customLevelData.getObjects()) {
         if (Result<ObjectVectors> objectVectorsResult = CustomObjectInterface::createObjectVectorsFromString(object)) {
@@ -23,9 +23,6 @@ void ModLevelEditorLayer::createObjectsFromSetup(gd::string& setup) {
             log::warn("Failed to load object: {}", std::move(objectVectorsResult).unwrapErr());
         }
     }
-
-    // Reset to no longer rely on the saved allocation setup
-    CustomLevelData::reset();
 
     LevelEditorLayer::createObjectsFromSetup(setup);
 }

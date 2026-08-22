@@ -79,7 +79,6 @@ namespace object_collab {
 
         CustomObject(CustomObject&& other) noexcept = default;
         CustomObject(const CustomObject& other) noexcept = delete;
-        /// @note Make sure to check https://flowvix.github.io/gd-info-explorer/props to prevent custom property overlaps.
         /// @param info The object info of this object to populate properties.
         /// @param objectType The type of object, this copies some standard properties of the specified type.
         /// @param defaultZLayer The default z layer given when the object is created.
@@ -266,7 +265,7 @@ namespace object_collab {
             return backFrame;
         }
 
-        /// Sets the text shown on triggers based on the value of a property. This will be updated as the property changes.
+        /// Sets the text shown on triggers based on the value of a property. This will be automatically updated as the property changes.
         /// @warning This method is only functional when the custom object is templated with EffectGameObject or an inheritor of.
         /// @param property The property ID to use.
         /// @param offset The offset of the label.
@@ -282,7 +281,7 @@ namespace object_collab {
             }
         }
 
-        /// Sets the text shown on triggers.
+        /// Sets the raw text shown on triggers.
         /// @warning This method is only functional when the custom object is templated with EffectGameObject or an inheritor of.
         /// @param text The string to apply.
         /// @param offset The offset of the label.

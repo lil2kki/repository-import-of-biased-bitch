@@ -8,7 +8,7 @@
   },
   "id": "smjs.object-collab",
   "name": "Object Collab",
-  "version": "v0.5.5-beta.3",
+  "version": "v0.6.0",
   "developer": "SMJS",
   "description": "A framework for custom objects & object mod compatibility.",
   "links": {
@@ -28,7 +28,8 @@
   ],
   "dependencies": {
     "geode.node-ids": ">=v1.23.3",
-    "alphalaneous.level-storage-api": ">=v1.0.4"
+    "alphalaneous.level-storage-api": ">=v1.0.5",
+    "alphalaneous.editortab_api": ">=2.1.13"
   },
   "resources": {
     "sprites": [

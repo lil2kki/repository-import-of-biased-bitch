@@ -99,6 +99,7 @@ namespace object_collab {
             /// @param factory The factory method to generate a custom object.
             [[nodiscard]] Builder&& factory(ObjectFactory factory) &&;
             /// @note Default is an empty map.
+            /// @see https://flowvix.github.io/gd-info-explorer/props
             /// @param customProperties The custom properties list this object uses. This will automate saving, loading & updating data.
             [[nodiscard]] Builder&& customProperties(CustomPropertiesList customProperties) &&;
             [[nodiscard]] ComplexObject build() &&;

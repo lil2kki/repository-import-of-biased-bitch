@@ -11,7 +11,7 @@ void ModLevelInfoLayer::onPlay(CCObject* sender) {
 
         LevelInfoLayer::onPlay(sender);
     } else {
-        CompatPopup::create([this, sender]() {
+        CompatPopup::create(this, [this, sender]() {
             skipCheck = true;
 
             LevelInfoLayer::onPlay(sender);

@@ -1,6 +1,7 @@
 #include <alphalaneous.level-storage-api/include/LevelStorageAPI.hpp>
 #include <CustomLevelData.hpp>
 #include <ObjectAPI.hpp>
+#include <Geode/modify/GJBaseGameLayer.hpp>
 
 using namespace alpha;
 using namespace matjson;
@@ -85,27 +86,30 @@ struct matjson::Serialize<CustomLevelData> {
     }
 };
 
-CustomLevelData CustomLevelData::ACTIVE;
+static CustomLevelData ACTIVE;
 
+// TODO: Remove on ABI break
 const CustomLevelData& CustomLevelData::get() {
-    return CustomLevelData::ACTIVE;
+    return CustomLevelData::load(GJBaseGameLayer::get());
 }
 
-const CustomLevelData& CustomLevelData::load(CCLayer* baseGameLayer) {
-    return CustomLevelData::ACTIVE = level_storage::getSavedValue<CustomLevelData>(baseGameLayer, SAVE_KEY);
+const CustomLevelData& CustomLevelData::load(CCLayer* levelContainerLayer) {
+    return ACTIVE.isDefaulted() ? ACTIVE = level_storage::getSavedValue<CustomLevelData>(levelContainerLayer, SAVE_KEY) : ACTIVE;
 }
 
+// TODO: Remove on ABI break
 const CustomLevelData& CustomLevelData::reset() {
-    return CustomLevelData::ACTIVE = true;
+    static CustomLevelData MOCK = true;
+
+    return MOCK;
 }
 
-Value& CustomLevelData::raw(CCLayer* baseGameLayer) {
-    return level_storage::getSaveContainer(baseGameLayer, Mod::get())[SAVE_KEY];
+Value& CustomLevelData::raw(CCLayer* levelContainerLayer) {
+    return level_storage::getSaveContainer(levelContainerLayer, Mod::get())[SAVE_KEY];
 }
 
-void CustomLevelData::clear(LevelEditorLayer* editorLayer) {
-    level_storage::getSaveContainer(editorLayer, Mod::get()).clear();
-}
+// TODO: Remove on ABI break
+void CustomLevelData::clear(LevelEditorLayer* editorLayer) {}
 
 void CustomLevelData::save(LevelEditorLayer* editorLayer, std::span<CustomObjectInterface*> customObjects) {
     if (!editorLayer) return;
@@ -138,6 +142,7 @@ void CustomLevelData::save(LevelEditorLayer* editorLayer, std::span<CustomObject
         gameObject->m_objectID = originalObjectID;
     }
 
+    ACTIVE = editorLayer;
     level_storage::setSavedValue(editorLayer, SAVE_KEY, levelData);
 }
 
@@ -174,3 +179,11 @@ const MissingRegister& CustomLevelData::getMissingObjects() const {
 const std::span<std::string> CustomLevelData::getObjects() const {
     return m_impl->objects;
 }
+
+class $modify(GJBaseGameLayer) {
+    void destructor() {
+        ACTIVE = true;
+
+        GJBaseGameLayer::~GJBaseGameLayer();
+    } 
+};

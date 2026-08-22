@@ -6,8 +6,8 @@ using namespace web;
 using namespace arc;
 using namespace matjson;
 
-CompatPopup* CompatPopup::create(Function<void()> callback) {
-    CompatPopup* popup = new CompatPopup(std::move(callback));
+CompatPopup* CompatPopup::create(CCLayer* levelContainerLayer, Function<void()> callback) {
+    CompatPopup* popup = new CompatPopup(levelContainerLayer, std::move(callback));
 
     if (popup && popup->init()) {
         popup->autorelease();
@@ -20,11 +20,11 @@ CompatPopup* CompatPopup::create(Function<void()> callback) {
     }
 }
 
-CompatPopup::CurrentModState CompatPopup::getModState() {
+CompatPopup::CurrentModState CompatPopup::getModState(CCLayer* levelContainerLayer) {
     Loader* loader = Loader::get();
     std::optional<CompatPopup::CurrentModState> state;
 
-    for (const std::string_view mod : CustomLevelData::get().getMissingMods()) {
+    for (const std::string_view mod : CustomLevelData::load(levelContainerLayer).getMissingMods()) {
         if (loader->isModInstalled(mod)) {
             if (state == CompatPopup::CurrentModState::Missing) {
                 return CompatPopup::CurrentModState::DisabledMissing;
@@ -43,9 +43,10 @@ CompatPopup::CurrentModState CompatPopup::getModState() {
     return state ? state.value() : CompatPopup::CurrentModState::DisabledMissing;
 }
 
-CompatPopup::CompatPopup(Function<void()> callback): PopupExtra(PopupExtra::CloseSetup::NoButton),
-m_state(CompatPopup::getModState()),
-m_callback(std::move(callback)) { }
+CompatPopup::CompatPopup(CCLayer* levelContainerLayer, Function<void()> callback): PopupExtra(PopupExtra::CloseSetup::NoButton),
+m_state(CompatPopup::getModState(levelContainerLayer)),
+m_callback(std::move(callback)),
+m_levelContainerLayer(levelContainerLayer) { }
 
 bool CompatPopup::init() {
     static const std::unordered_map<CompatPopup::CurrentModState, std::pair<std::string, std::string>> STATE_STRINGS {
@@ -54,7 +55,7 @@ bool CompatPopup::init() {
         { CompatPopup::CurrentModState::Missing, { "downloaded", "download" } }
     };
     const std::pair<std::string, std::string>& state = STATE_STRINGS.at(m_state);
-    const CustomLevelData& customLevelData = CustomLevelData::get();
+    const CustomLevelData& customLevelData = CustomLevelData::load(m_levelContainerLayer);
 
     if (!PopupExtra::init("Missing Mods!", { 350, 270 }, makeVector<PopupExtra::ButtonConfig>(
         PopupExtra::ButtonConfig{ "cancel", "GJ_button_06.png", [this](CCMenuItemSpriteExtra*) { this->closeWithEnabled(); } },
@@ -111,7 +112,7 @@ void CompatPopup::onFix() {
     Loader* loader = Loader::get();
     std::vector<std::string> missingMods;
 
-    for (const std::string_view modID : CustomLevelData::get().getMissingMods()) {
+    for (const std::string_view modID : CustomLevelData::load(m_levelContainerLayer).getMissingMods()) {
         if (Mod* mod = loader->getInstalledMod(modID)) {
             if (Result<> result = mod->enable(); result.isErr()) log::error("Error activating mod: {}", std::move(result).unwrapErr());
         } else {
@@ -129,7 +130,7 @@ void CompatPopup::onFix() {
 void CompatPopup::closeWithEnabled() {
     Loader* loader = Loader::get();
 
-    for (const std::string_view modID : CustomLevelData::get().getMissingMods()) {
+    for (const std::string_view modID : CustomLevelData::load(m_levelContainerLayer).getMissingMods()) {
         if (Mod* mod = loader->getInstalledMod(modID); mod->isOrWillBeEnabled()) {
             geode::createQuickPopup(
                 "Restart GD?",

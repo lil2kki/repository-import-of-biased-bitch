@@ -93,7 +93,7 @@ $on_mod(Loaded) {
 
 ### Registration
 
-The object is being registered using `"id"_spr`. Internally the string is bound with a numeric object ID, compatible with the GD identification system. Whenever you save the level, the numeric IDs get optimized to whatever is in the level and get linked to the string ID provided here. For this reason you must keep your IDs the same, to allow loading old level data. The identifier must also be suffixed by `_spr` to make sure that IDs between mods never overlap.
+The object is being registered using `"id"_spr`. Internally the string is bound with a numeric object ID, compatible with the Geometry Dash identification system. Whenever you save the level, the numeric IDs get optimized to whatever is in the level and get linked to the string ID provided here. For this reason you must keep your IDs the same, to allow loading old level data. The identifier must also be suffixed by `_spr` to make sure that IDs between mods never overlap.
 
 In this setup you also define the sprite and the custom properties which gets used to automate value saving, loading & updating inside the object.
 
@@ -119,4 +119,4 @@ When you're in the editor and select an object, given you have the option enable
 
 Object-Collab allows you to configure the popup shown when you click either edit special or edit object inside the editor. You can either return a raw Popup pointer or in the case of the example a UI completely auto generated using builder patterns.
 
-Here we define the dimensions, title, info button content, menus & toggles. It also supports adding standard toggles GD often uses for triggers and modifiers.
+Here we define the dimensions, title, info button content, menus & toggles. It also supports adding standard toggles Geometry Dash often uses for triggers and modifiers.

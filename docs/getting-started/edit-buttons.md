@@ -1,6 +1,6 @@
 ---
-title: 5. Edit Buttons
-order: 5
+title: 6. Edit Buttons
+order: 6
 ---
 
 # Edit Buttons
@@ -9,7 +9,7 @@ An object has a few ways to adjust the edit buttons. This page will document how
 
 ## Disabling Colors
 
-To disable colors, you need to make use of the GD feature which considers the default main color ID set to `0` equal to no color. You can do this by setting the `defaultMainColorID` in [`ObjectTraits`](/Object-Collab/getting-started/object-traits#traits) to `0`. If both no color is enabled and no [edit object callback](#edit-object-ui) is provided, the edit object button will be disabled.
+To disable colors, you need to make use of the Geometry Dash feature which considers the default main color ID set to `0` equal to no color. You can do this by setting the `defaultMainColorID` in [`ObjectTraits`](/Object-Collab/getting-started/object-traits#traits) to `0`. If both no color is enabled and no [edit object callback](#edit-object-ui) is provided, the edit object button will be disabled.
 
 ## Edit Special UI
 
@@ -67,7 +67,7 @@ ToggleMenu::builder()
 
 ### Default Toggles
 
-To simplify creating menus of configurable objects, Object-Collab provides 2 toggles to add some default GD toggles to the `leftToggles`. These are:
+To simplify creating menus of configurable objects, Object-Collab provides 2 toggles to add some default Geometry Dash toggles to the `leftToggles`. These are:
 
 - `triggerToggles`: Adds the radio touch trigger and spawn trigger toggles which are applied to an `EffectGameObject`. If any of these are selected it will also add the multi trigger toggle.
 - `noMultiActivateToggle`: Adds the no multi activate toggle which prevents an `EnhancedGameObject` from activating more than once.

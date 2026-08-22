@@ -11,7 +11,7 @@ An object has 2 different kinds of trait systems. general behavior traits and ge
 
 > :information_source: `triggerActivated` is called on collision for particle effects regardless of the object already been triggered before. `triggerObject` is called when the object should execute trigger behavior.
 
-> :warning: Using a class which can't be casted to the base class of a GameObjectType should be considered UB as GD tends to blindly cast based on the latter.
+> :warning: Using a class which can't be casted to the base class of a GameObjectType should be considered UB as Geometry Dash tends to blindly cast based on the latter.
 
 | Type                   | Behavior                                                                               | Base Class             | Activation Method                  |
 |------------------------|----------------------------------------------------------------------------------------|------------------------|------------------------------------|

@@ -31,7 +31,7 @@ $on_mod(Loaded) {
 
 ### Registration
 
-The object is being registered using `"id"_spr`. Internally the string is being associated with a numeric object ID compatible with how GD handles object identification. Whenever you save the level the numeric IDs get optimized to whatever is in the level and get linked to the string ID provided here. For this reason you must keep your IDs the same to allow loading old level data. The identifier must also be suffixed by `_spr` to make sure that IDs between mods never overlap.
+The object is being registered using `"id"_spr`. Internally the string is being associated with a numeric object ID compatible with how Geometry Dash handles object identification. Whenever you save the level the numeric IDs get optimized to whatever is in the level and get linked to the string ID provided here. For this reason you must keep your IDs the same to allow loading old level data. The identifier must also be suffixed by `_spr` to make sure that IDs between mods never overlap.
 
 In this setup you also define some variables used to initialize the object and position it inside the editor UI.
 

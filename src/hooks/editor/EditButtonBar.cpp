@@ -18,7 +18,11 @@ EditButtonBar* ModEditButtonBar::create(CCArray* objects, CCPoint position, cons
                 newObjects.insert(newObjects.begin(), createMenuItem);
             } else {
                 const auto where = std::find_if(newObjects.begin(), newObjects.end(), [after](CreateMenuItem* item) {
-                    return item->m_spriteFileName == after;
+                    #ifdef GEODE_IS_ANDROID
+                        return std::string(item->m_spriteFileName) == after;
+                    #else
+                        return item->m_spriteFileName == after;
+                    #endif
                 });
 
                 newObjects.insert(where == newObjects.end() ? newObjects.begin() : where + 1, createMenuItem);

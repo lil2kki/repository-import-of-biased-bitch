@@ -11,6 +11,7 @@ Object-Collab just like Geometry Dash supports adding additional sprites to your
 |--------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-------------------|
 | `setDetailSprite`        | Sets the detail sprite of the object. Using the detail color channel.                                                                | N.A.              |
 | `setGlowSprite`          | Sets the glow sprite of the object. Using the glow color channel.                                                                    | N.A.              |
+| `addCustomChild`         | Adds a custom child on the main color channel.                                                                                       | N.A.              |
 | `createBackFrame`        | Creates a background object which copies all properties, ensuring that triggers will treat it the same and adds it to the PlayLayer. | `PlayLayer`       |
 | `setTriggerTextProperty` | Sets the text shown on triggers based on the value of a property. This will be automatically updated as the property changes.        | `EditorLayer`     |
 | `setTriggerText`         | Sets the raw text shown on triggers.                                                                                                 | `EditorLayer`     |

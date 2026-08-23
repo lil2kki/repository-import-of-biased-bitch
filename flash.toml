@@ -7,7 +7,12 @@ icon = "logo.png"
 [tutorials]
 dir = "docs"
 assets = [
-    "docs/assets/*.png"
+    "docs/assets/*.png",
+    "docs/assets/templates/spike/*",
+    "docs/assets/templates/square/*",
+    "docs/assets/templates/slope/*",
+    "docs/assets/templates/wide-slope/*",
+    "docs/assets/templates/trigger/*"
 ]
 
 [templates]

@@ -27,22 +27,69 @@ pre::-webkit-scrollbar-track {
 
 table {
     margin: 0.5rem;
+
+    tr {
+        background-color: var(--flash-gray);
+    }
+
+    thead > tr, tr:nth-child(even) {
+        background-color: var(--flash-gray-darker);
+    }
+
+    th,td {
+        padding: 10px;
+    }
+
+    td > code:not(pre>code) {
+        font-size: 1.3em;
+    }
 }
 
-tr {
-    background-color: var(--flash-gray-dark);
+.inline {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1rem;
 }
 
-thead > tr, tr:nth-child(even) {
+.template {
+    gap: 0.5rem;
+    width: 200px;
+    margin: 0.5rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
     background-color: var(--flash-gray-darker);
-}
 
-th,td {
-    padding: 10px;
-}
+    h3 {
+        text-align: center;
+    }
 
-td > code:not(pre>code) {
-    font-size: 1.3em;
+    .template-block {
+        padding: 1rem;
+        border-radius: 0.5rem;
+
+        img {
+            width: calc(200px - 2rem);
+            height: calc(200px - 2rem);
+            object-fit: contain;
+            object-position: 50% 50%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    }
+
+    .image {
+        background-color: #287DFF;
+    }
+
+    .links {
+        background-color: var(--flash-gray);
+    }
+
+    .dimensions {
+        text-align: center;
+    }
 }
 
 @media only screen and (min-device-width: 1500px) {

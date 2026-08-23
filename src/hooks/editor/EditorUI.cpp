@@ -42,9 +42,9 @@ bool ModEditorUI::init(LevelEditorLayer* editorLayer) {
         ReloadTab reloadTab = tab.second.getReloadTab();
 
         editor_tabs::addTab(
-            tab.second.getTabID(),
+            tab.second.getID(),
             editor_tabs::BUILD,
-            [mod = tab.first, tabID = tab.second.getTabID()] -> CCNode* {
+            [mod = tab.first, tabID = tab.second.getID()] -> CCNode* {
                 std::vector<Ref<CCNode>> nodes;
 
                 for (const auto& [_, info] : ObjectAPI::getModRegister(mod)) {

@@ -13,7 +13,7 @@ const EditorTabRegister& EditorTabAPI::getRegister() {
 void EditorTabAPI::registerTab(TabInfo info, Mod* mod) {
     const ZStringView modID = mod->getID();
 
-    if (!info.getTabID().view().starts_with(modID + "/")) {
+    if (!info.getID().view().starts_with(modID + "/")) {
         return log::error("[{}] Tab ID must use the \"\"_spr operator!", modID);
     }
 
@@ -22,7 +22,7 @@ void EditorTabAPI::registerTab(TabInfo info, Mod* mod) {
 
 bool EditorTabAPI::removeTab(ZStringView tabID, Mod* mod) {
     const auto entry = std::find_if(REGISTER.begin(), REGISTER.end(), [tabID](const std::pair<Mod*, TabInfo>& tab) {
-        return tab.second.getTabID() == tabID;
+        return tab.second.getID() == tabID;
     });
 
     if (entry == REGISTER.end()) {

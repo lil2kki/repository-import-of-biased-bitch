@@ -6,14 +6,14 @@ using namespace geode::prelude;
 using namespace alpha::editor_tabs;
 
 struct TabInfo::Impl {
-    std::string tabID;
+    std::string id;
     CreateTabIcon createTabIcon;
     ToggleTab toggleTab;
     ReloadTab reloadTab;
 };
 
 BUILDER(TabInfo);
-STRING_FIELD(TabInfo, geode::ZStringView, tabID, TabID);
+STRING_FIELD(TabInfo, geode::ZStringView, id, ID);
 CALLBACK_FIELD(TabInfo, CreateTabIcon, createTabIcon, createTabIcon, CreateTabIcon, CCNode*);
 CALLBACK_FIELD(TabInfo, ToggleTab, toggleTab, toggleTab, ToggleTab, void, bool, state, cocos2d::CCNode*, tab);
 CALLBACK_FIELD(TabInfo, ReloadTab, reloadTab, reloadTab, ReloadTab, void, int, rows, int, cols, cocos2d::CCNode*, tab);

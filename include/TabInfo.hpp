@@ -21,7 +21,8 @@ namespace object_collab {
             ~Builder();
             /// @note REQUIRED!
             /// @warning Must be unique and suffixed with _spr.
-            [[nodiscard]] Builder&& tabID(std::string tabID) &&;
+            [[nodiscard]] Builder&& id(std::string tabID) &&;
+            /// @note When this field is not filled, the mod ico will be used as default.
             /// @see alpha::editor_tabs::CreateTabIcon
             [[nodiscard]] Builder&& createTabIcon(alpha::editor_tabs::CreateTabIcon createTabIcon) &&;
             /// @see alpha::editor_tabs::ToggleTab
@@ -39,7 +40,7 @@ namespace object_collab {
         TabInfo(TabInfo&& other) noexcept;
         TabInfo(const TabInfo& other) noexcept = delete;
         ~TabInfo();
-        [[nodiscard]] geode::ZStringView getTabID() const;
+        [[nodiscard]] geode::ZStringView getID() const;
         [[nodiscard]] bool hasCreateTabIcon() const;
         [[nodiscard]] cocos2d::CCNode* createTabIcon() const;
         [[nodiscard]] const alpha::editor_tabs::CreateTabIcon& getCreateTabIcon() const;

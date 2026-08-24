@@ -14,8 +14,6 @@ std::vector<T>::const_iterator menuItemLocation(const std::vector<T>& nodes, con
     using namespace object_collab::prelude;
 
     if (info->hasAfterEditorTabMenuItem()) {
-        return nodes.begin();
-    } else {
         const auto where = std::find_if(nodes.begin(), nodes.end(), [&after = info->getAfterEditorTabMenuItem()](T node) {
             CreateMenuItem* menuItem;
 
@@ -37,5 +35,7 @@ std::vector<T>::const_iterator menuItemLocation(const std::vector<T>& nodes, con
         });
 
         return where == nodes.end() ? nodes.begin() : where + 1;
+    } else {
+        return nodes.begin();
     }
 }

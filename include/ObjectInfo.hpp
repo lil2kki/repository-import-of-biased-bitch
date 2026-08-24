@@ -12,6 +12,8 @@ namespace object_collab {
     using ObjectPopupFactory = geode::Function<PopupOptions(const Selected& selected)>;
     /// The method which produces the custom object.
     using ObjectFactory = geode::Function<CustomObjectInterface*(ObjectInfo* info)>;
+    /// Either the sprite or numeric ID of the object to identify the editor tab menu item.
+    using ObjectMenuItemIdentifier = std::variant<std::string, int>;
 
     enum class EditorTab {
         /// Omits the entry entirely from the vanilla tabs. Good if you want to add it manually to a custom editor tab.
@@ -154,8 +156,8 @@ namespace object_collab {
             /// @param customEditorTab The custom editor tab the object will be shown in.
             [[nodiscard]] Builder&& customEditorTab(std::string customEditorTab) &&;
             /// @note Empty puts it at the front.
-            /// @param sprite The object sprite of the button to put it after.
-            [[nodiscard]] Builder&& afterEditorTabMenuItem(std::string sprite) &&;
+            /// @param sprite The object sprite or ID of the button to put it after.
+            [[nodiscard]] Builder&& afterEditorTabMenuItem(ObjectMenuItemIdentifier identifier) &&;
             /// @note Default is EditorButtonColor::Aqua
             /// @param color The color to use as the background for the editor bar button.
             [[nodiscard]] Builder&& editorButtonColor(EditorButtonColor color) &&;
@@ -181,7 +183,8 @@ namespace object_collab {
         [[nodiscard]] const ObjectConstruction& getConstruction() const;
         [[nodiscard]] EditorTab getEditorTab() const;
         [[nodiscard]] geode::ZStringView getCustomEditorTab() const;
-        [[nodiscard]] geode::ZStringView getAfterEditorTabMenuItem() const;
+        [[nodiscard]] bool hasAfterEditorTabMenuItem() const;
+        [[nodiscard]] const ObjectMenuItemIdentifier& getAfterEditorTabMenuItem() const;
         [[nodiscard]] EditorButtonColor getEditorButtonColor() const;
         [[nodiscard]] bool hasEditObject() const;
         [[nodiscard]] PopupOptions editObject(const Selected& selected) const;

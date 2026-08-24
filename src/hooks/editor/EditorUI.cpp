@@ -47,24 +47,11 @@ bool ModEditorUI::init(LevelEditorLayer* editorLayer) {
             [mod = tab.first, tabID = tab.second.getID()] -> CCNode* {
                 std::vector<Ref<CCNode>> nodes;
 
-                for (const auto& [_, info] : ObjectAPI::getModRegister(mod)) {
+                for (const auto& [key, info] : ObjectAPI::getModRegister(mod)) {
                     if (info->getCustomEditorTab() == tabID) {
-                        const ZStringView after = info->getAfterEditorTabMenuItem();
-                        CreateMenuItem* createMenuItem = info->setupCreateMenuItem();
+                        CreateMenuItem* createMenuItem = ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info->getEditorButtonColor()));
 
-                        if (after.empty()) {
-                            nodes.insert(nodes.begin(), createMenuItem);
-                        } else {
-                            const auto where = std::find_if(nodes.begin(), nodes.end(), [after](Ref<CCNode> node) {
-                                #ifdef GEODE_IS_ANDROID
-                                    return std::string(reinterpret_cast<CreateMenuItem*>(node.data())->m_spriteFileName) == after;
-                                #else
-                                    return reinterpret_cast<CreateMenuItem*>(node.data())->m_spriteFileName == after;
-                                #endif
-                            });
-
-                            nodes.insert(where == nodes.end() ? nodes.begin() : where + 1, createMenuItem);
-                        }
+                        nodes.insert(menuItemLocation<Ref<CCNode>>(nodes, key, info), createMenuItem);
                     }
                 }
 

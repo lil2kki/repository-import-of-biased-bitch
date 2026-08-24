@@ -11,22 +11,9 @@ EditButtonBar* ModEditButtonBar::create(CCArray* objects, CCPoint position, cons
 
     for (const auto& [key, info] : objectRegister) {
         if (static_cast<int>(info.getEditorTab()) == tab && info.getCustomEditorTab().empty()) {
-            const ZStringView after = info.getAfterEditorTabMenuItem();
             CreateMenuItem* createMenuItem = ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info.getEditorButtonColor()));
 
-            if (after.empty()) {
-                newObjects.insert(newObjects.begin(), createMenuItem);
-            } else {
-                const auto where = std::find_if(newObjects.begin(), newObjects.end(), [after](CreateMenuItem* item) {
-                    #ifdef GEODE_IS_ANDROID
-                        return std::string(item->m_spriteFileName) == after;
-                    #else
-                        return item->m_spriteFileName == after;
-                    #endif
-                });
-
-                newObjects.insert(where == newObjects.end() ? newObjects.begin() : where + 1, createMenuItem);
-            }
+            newObjects.insert(menuItemLocation<CreateMenuItem*>(newObjects, key, &info), createMenuItem);
         }
     }
 

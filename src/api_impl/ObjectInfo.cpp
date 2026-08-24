@@ -40,7 +40,7 @@ struct ObjectInfo::Impl {
     ObjectConstruction construction = QuickObject::builder().build();
     EditorTab editorTab = EditorTab::Solids;
     std::string customEditorTab;
-    std::string afterEditorTabMenuItem;
+    ObjectMenuItemIdentifier afterEditorTabMenuItem = "";
     EditorButtonColor editorButtonColor = EditorButtonColor::Aqua;
     ObjectPopupFactory editObject = nullptr;
     ObjectPopupFactory editSpecial = nullptr;
@@ -52,7 +52,19 @@ STRING_FIELD(ObjectInfo, ZStringView, sprite, Sprite);
 FIELD(ObjectInfo, ObjectConstruction, construction, Construction);
 PRIMITIVE_FIELD(ObjectInfo, EditorTab, editorTab, EditorTab);
 STRING_FIELD(ObjectInfo, ZStringView, customEditorTab, CustomEditorTab);
-STRING_FIELD(ObjectInfo, ZStringView, afterEditorTabMenuItem, AfterEditorTabMenuItem);
+FIELD(ObjectInfo, ObjectMenuItemIdentifier, afterEditorTabMenuItem, AfterEditorTabMenuItem);
+
+bool ObjectInfo::hasAfterEditorTabMenuItem() const {
+    return std::visit<bool>(makeVisitor{
+        [](std::string_view sprite) {
+            return sprite.size();
+        },
+        [](int objectID) {
+            return objectID != 0;
+        }
+    }, m_impl->afterEditorTabMenuItem);
+}
+
 PRIMITIVE_FIELD(ObjectInfo, EditorButtonColor, editorButtonColor, EditorButtonColor);
 CALLBACK_FIELD(ObjectInfo, ObjectPopupFactory, editObject, editObject, EditObject, PopupOptions, const Selected&, selected);
 CALLBACK_FIELD(ObjectInfo, ObjectPopupFactory, editSpecial, editSpecial, EditSpecial, PopupOptions, const Selected&, selected);

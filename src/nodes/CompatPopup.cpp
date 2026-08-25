@@ -131,7 +131,7 @@ void CompatPopup::closeWithEnabled() {
     Loader* loader = Loader::get();
 
     for (const std::string_view modID : CustomLevelData::load(m_levelContainerLayer).getMissingMods()) {
-        if (Mod* mod = loader->getInstalledMod(modID); mod->isOrWillBeEnabled()) {
+        if (Mod* mod = loader->getInstalledMod(modID); mod && mod->isOrWillBeEnabled()) {
             geode::createQuickPopup(
                 "Restart GD?",
                 "To load the now enabled mods, you must restart Geometry Dash.",

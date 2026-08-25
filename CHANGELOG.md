@@ -1,5 +1,9 @@
 # Object-Collab Changelog
 
+## v0.6.1
+
+- Fixed the cancel button breaking the compat popup.
+
 ## v0.6.0
 
 - Added a set sprite method for hot swapping sprites.

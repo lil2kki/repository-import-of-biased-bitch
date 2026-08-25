@@ -48,13 +48,13 @@ table {
 .inline {
     display: flex;
     flex-flow: row wrap;
-    gap: 1rem;
+    gap: calc((1500px - ((200px + 2rem) * 6)) / 5);
+    margin-bottom: 0.5rem;
 }
 
 .template {
     gap: 0.5rem;
     width: 200px;
-    margin: 0.5rem;
     padding: 1rem;
     border-radius: 0.5rem;
     background-color: var(--flash-gray-darker);

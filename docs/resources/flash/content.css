@@ -35,7 +35,7 @@ main a strong {
 }
 
 main blockquote {
-    margin: .5rem;
+    margin: .5rem 0;
     padding: .25rem;
     padding-left: 1rem;
     padding-right: 1rem;

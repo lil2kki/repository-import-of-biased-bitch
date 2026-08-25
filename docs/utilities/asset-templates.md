@@ -5,7 +5,7 @@ order: 6
 
 # Asset Templates
 
-These are templates created to simplify making objects. The assets were originally created in Affinity and exported to additionally support Photoshop and `.tiff` supporting programs. No guarantee can be given on the quality of the templates in programs other than Affinity.
+These are templates created to simplify making objects. The assets were originally created in Affinity and exported to additionally support Photoshop and `.tiff` supporting programs. No guarantee can be given on the quality of the templates in programs other than Affinity. Once you completed your texture, it's recommended to export it 5x smaller than provided. A single grid cell is 120x120 pixels but to ensure the quality, the templates are scaled to be 5x as large as the original.
 
 <span class="inline">
   <div class="template">
@@ -70,6 +70,32 @@ These are templates created to simplify making objects. The assets were original
       <a href="/Object-Collab/assets/templates/trigger/trigger.af">.af (Affinity)</a>
       <a href="/Object-Collab/assets/templates/trigger/trigger.psd">.psd (Photoshop)</a>
       <a href="/Object-Collab/assets/templates/trigger/trigger.tiff">.tiff (Tagged Image)</a>
+    </div>
+  </div>
+
+  <div class="template">
+    <h3>Ring</h3>
+    <div class="template-block image">
+      <img alt="Ring" src="/Object-Collab/assets/templates/ring/ring.png">
+    </div>
+    <b class="dimensions">Size Factor: 5x</b>
+    <div class="template-block links">
+      <a href="/Object-Collab/assets/templates/ring/ring.af">.af (Affinity)</a>
+      <a href="/Object-Collab/assets/templates/ring/ring.psd">.psd (Photoshop)</a>
+      <a href="/Object-Collab/assets/templates/ring/ring.tiff">.tiff (Tagged Image)</a>
+    </div>
+  </div>
+
+  <div class="template">
+    <h3>Pad</h3>
+    <div class="template-block image">
+      <img alt="Pad" src="/Object-Collab/assets/templates/pad/pad.png">
+    </div>
+    <b class="dimensions">Size Factor: 5x</b>
+    <div class="template-block links">
+      <a href="/Object-Collab/assets/templates/pad/pad.af">.af (Affinity)</a>
+      <a href="/Object-Collab/assets/templates/pad/pad.psd">.psd (Photoshop)</a>
+      <a href="/Object-Collab/assets/templates/pad/pad.tiff">.tiff (Tagged Image)</a>
     </div>
   </div>
 </span>

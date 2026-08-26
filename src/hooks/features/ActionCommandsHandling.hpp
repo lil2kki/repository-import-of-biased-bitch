@@ -1,6 +1,5 @@
 #pragma once
 
-#include <object_collab.hpp>
 #include <Geode/modify/GJEffectManager.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 

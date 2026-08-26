@@ -1,7 +1,6 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
-#include <Geode/ui/GeodeUI.hpp>
 #include "../../utils/DownloadManager.hpp"
 
 class ModDownloadCell : public cocos2d::CCLayer {

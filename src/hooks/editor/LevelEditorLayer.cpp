@@ -1,4 +1,5 @@
 #include "LevelEditorLayer.hpp"
+#include <object_collab.hpp>
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

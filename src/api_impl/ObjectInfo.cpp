@@ -1,4 +1,5 @@
 #include <ObjectInfo.hpp>
+#include <ObjectAPI.hpp>
 #include "BuilderUtils.hpp"
 #include "../hooks/editor/EditorUI.hpp"
 

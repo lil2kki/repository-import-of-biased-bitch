@@ -1,4 +1,12 @@
 #include "EditorPopup.hpp"
+#include "layouts/TableLayout.hpp"
+#include "../utils/makeVector.hpp"
+#include "value_menus/EnumMenuNode.hpp"
+#include "value_menus/InputMenuNode.hpp"
+#include "value_menus/ToggleMenuNode.hpp"
+#include "value_menus/NumericMenuNode.hpp"
+#include "value_menus/AxisLayoutMenuNode.hpp"
+#include "value_menus/CustomValueMenuNode.hpp"
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

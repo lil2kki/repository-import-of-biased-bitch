@@ -1,4 +1,6 @@
 #include "EditLevelLayer.hpp"
+#include <object_collab.hpp>
+#include "../../nodes/CompatPopup.hpp"
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

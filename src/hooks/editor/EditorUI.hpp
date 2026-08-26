@@ -1,9 +1,6 @@
 #pragma once
 
-#include <object_collab.hpp>
 #include <Geode/modify/EditorUI.hpp>
-#include "../../nodes/EditorPopup.hpp"
-#include "../../utils/menuItemLocation.hpp"
 
 class $modify(ModEditorUI, EditorUI) {
     static EditorUI* INSTANCE;

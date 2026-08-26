@@ -2,9 +2,6 @@
 
 #include <object_collab.hpp>
 #include "utils/PopupExtra.hpp"
-#include "layouts/TableLayout.hpp"
-#include "value_menus/AxisLayoutMenuNode.hpp"
-#include "../utils/makeVector.hpp"
 
 class EditorPopup : public PopupExtra {
 public:

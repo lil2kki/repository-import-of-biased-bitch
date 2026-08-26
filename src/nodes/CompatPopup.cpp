@@ -1,4 +1,7 @@
 #include "CompatPopup.hpp"
+#include "DownloaderPopup.hpp"
+#include "utils/NewBorder.hpp"
+#include "../utils/makeVector.hpp"
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

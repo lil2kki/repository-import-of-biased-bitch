@@ -1,4 +1,7 @@
 #include "EditorUI.hpp"
+#include <object_collab.hpp>
+#include "../../nodes/EditorPopup.hpp"
+#include "../../utils/menuItemLocation.hpp"
 
 using namespace alpha;
 using namespace alpha::editor_tabs;

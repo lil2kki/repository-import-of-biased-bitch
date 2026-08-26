@@ -1,6 +1,5 @@
 #pragma once
 
-#include <object_collab.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/LevelEditorLayer.hpp>

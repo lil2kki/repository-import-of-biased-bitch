@@ -1,4 +1,10 @@
 #include "AxisLayoutMenuNode.hpp"
+#include "EnumMenuNode.hpp"
+#include "InputMenuNode.hpp"
+#include "ToggleMenuNode.hpp"
+#include "NumericMenuNode.hpp"
+#include "AxisLayoutMenuNode.hpp"
+#include "CustomValueMenuNode.hpp"
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

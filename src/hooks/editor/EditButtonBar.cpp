@@ -1,4 +1,7 @@
 #include "EditButtonBar.hpp"
+#include <object_collab.hpp>
+#include "EditorUI.hpp"
+#include "../../utils/menuItemLocation.hpp"
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;

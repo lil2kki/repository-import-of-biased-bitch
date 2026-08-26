@@ -1,4 +1,7 @@
 #include "DownloaderPopup.hpp"
+#include "utils/NewBorder.hpp"
+#include "../utils/makeVector.hpp"
+#include "cells/ModDownloadCell.hpp"
 
 using namespace geode::prelude;
 using namespace arc;

@@ -1,10 +1,7 @@
 #pragma once
 
 #include <object_collab.hpp>
-#include "DownloaderPopup.hpp"
-#include "utils/NewBorder.hpp"
-#include "../utils/makeVector.hpp"
-#include <vector>
+#include "utils/PopupExtra.hpp"
 
 class CompatPopup : public PopupExtra {
     enum class CurrentModState {

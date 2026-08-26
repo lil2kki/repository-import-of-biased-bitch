@@ -1,4 +1,5 @@
 #include "ColorTriggerHandling.hpp"
+#include <object_collab.hpp>
 
 using namespace object_collab::prelude;
 

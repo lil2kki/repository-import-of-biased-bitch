@@ -1,9 +1,6 @@
 #pragma once
 
-#include "utils/NewBorder.hpp"
 #include "utils/PopupExtra.hpp"
-#include "cells/ModDownloadCell.hpp"
-#include "../utils/makeVector.hpp"
 #include "../utils/DownloadManager.hpp"
 
 class DownloaderPopup : public PopupExtra {

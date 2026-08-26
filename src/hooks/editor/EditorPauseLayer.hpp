@@ -1,8 +1,6 @@
 #pragma once
 
-#include <object_collab.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
-#include <alphalaneous.level-storage-api/include/LevelStorageAPI.hpp>
 
 class $modify(ModEditorPauseLayer, EditorPauseLayer) {
     static void onModify(auto& self) {

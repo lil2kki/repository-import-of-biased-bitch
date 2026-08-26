@@ -1,6 +1,5 @@
 #pragma once
 
-#include <object_collab.hpp>
 #include <Geode/modify/GameObject.hpp>
 #include <Geode/modify/EnhancedGameObject.hpp>
 

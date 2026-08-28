@@ -33,7 +33,7 @@ bool EditorPopup::init(PopupConfig& config) {
     if (!PopupExtra::init(config.getTitle(), {
         config.getWidth(),
         config.getHeight()
-    }, makeVector<PopupExtra::ButtonConfig>(
+    }, object_collab_utils::makeVector<PopupExtra::ButtonConfig>(
         PopupExtra::ButtonConfig{ "OK", "GJ_button_01.png", [this](CCMenuItemSpriteExtra*) { this->onClose(nullptr); } }
     ))) return false;
 

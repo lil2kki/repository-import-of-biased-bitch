@@ -1,6 +1,7 @@
 #include "ModDownloadCell.hpp"
 
 using namespace geode::prelude;
+using namespace object_collab_utils;
 
 ModDownloadCell* ModDownloadCell::create(const DownloadManager::ModMetadata& mod, const CCSize& size) {
     ModDownloadCell* cell = new ModDownloadCell();

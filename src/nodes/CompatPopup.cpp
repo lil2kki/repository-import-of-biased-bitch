@@ -60,7 +60,7 @@ bool CompatPopup::init() {
     const std::pair<std::string, std::string>& state = STATE_STRINGS.at(m_state);
     const CustomLevelData& customLevelData = CustomLevelData::load(m_levelContainerLayer);
 
-    if (!PopupExtra::init("Missing Mods!", { 350, 270 }, makeVector<PopupExtra::ButtonConfig>(
+    if (!PopupExtra::init("Missing Mods!", { 350, 270 }, object_collab_utils::makeVector<PopupExtra::ButtonConfig>(
         PopupExtra::ButtonConfig{ "cancel", "GJ_button_06.png", [this](CCMenuItemSpriteExtra*) { this->closeWithEnabled(); } },
         PopupExtra::ButtonConfig{ state.second, "GJ_button_01.png", [this](CCMenuItemSpriteExtra*) { this->onFix(); } }
     ))) return false;

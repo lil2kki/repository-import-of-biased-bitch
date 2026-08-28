@@ -1,9 +1,10 @@
 #include "DownloadManager.hpp"
 
-using namespace geode::prelude;
-using namespace web;
 using namespace arc;
 using namespace matjson;
+using namespace geode::prelude;
+using namespace geode::utils::web;
+using namespace object_collab_utils;
 
 DownloadManager* DownloadManager::INSTANCE = nullptr;
 

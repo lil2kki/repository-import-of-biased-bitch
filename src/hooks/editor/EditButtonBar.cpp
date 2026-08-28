@@ -16,7 +16,7 @@ EditButtonBar* ModEditButtonBar::create(CCArray* objects, CCPoint position, cons
         if (static_cast<int>(info.getEditorTab()) == tab && info.getCustomEditorTab().empty()) {
             CreateMenuItem* createMenuItem = ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info.getEditorButtonColor()));
 
-            newObjects.insert(menuItemLocation<CreateMenuItem*>(newObjects, key, &info), createMenuItem);
+            newObjects.insert(object_collab_utils::menuItemLocation<CreateMenuItem*>(newObjects, key, &info), createMenuItem);
         }
     }
 

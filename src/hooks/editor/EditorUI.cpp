@@ -54,7 +54,7 @@ bool ModEditorUI::init(LevelEditorLayer* editorLayer) {
                     if (info->getCustomEditorTab() == tabID) {
                         CreateMenuItem* createMenuItem = ModEditorUI::getEarly()->getCreateBtn(key, static_cast<int>(info->getEditorButtonColor()));
 
-                        nodes.insert(menuItemLocation<Ref<CCNode>>(nodes, key, info), createMenuItem);
+                        nodes.insert(object_collab_utils::menuItemLocation<Ref<CCNode>>(nodes, key, info), createMenuItem);
                     }
                 }
 

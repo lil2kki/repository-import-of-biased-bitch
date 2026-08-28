@@ -12,6 +12,6 @@ private:
 
     DownloaderPopup();
     bool init(std::vector<std::string> modIDs);
-    void reportMod(const DownloadManager::ModMetadata& mod, const float progress);
+    void reportMod(const object_collab_utils::DownloadManager::ModMetadata& mod, const float progress);
     void keyBackClicked() override;
 };

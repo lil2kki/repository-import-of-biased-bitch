@@ -3,8 +3,9 @@
 #include "../utils/makeVector.hpp"
 #include "cells/ModDownloadCell.hpp"
 
-using namespace geode::prelude;
 using namespace arc;
+using namespace geode::prelude;
+using namespace object_collab_utils;
 
 DownloaderPopup* DownloaderPopup::create(std::vector<std::string> modIDs) {
     DownloaderPopup* popup = new DownloaderPopup();
@@ -23,7 +24,7 @@ DownloaderPopup* DownloaderPopup::create(std::vector<std::string> modIDs) {
 DownloaderPopup::DownloaderPopup(): PopupExtra(PopupExtra::CloseSetup::NoButton) { }
 
 bool DownloaderPopup::init(std::vector<std::string> modIDs) {
-    if (!PopupExtra::init("Downloading Mods...", { 250, 250 }, makeVector<PopupExtra::ButtonConfig>(PopupExtra::ButtonConfig{
+    if (!PopupExtra::init("Downloading Mods...", { 250, 250 }, object_collab_utils::makeVector<PopupExtra::ButtonConfig>(PopupExtra::ButtonConfig{
         "cancel",
         "GJ_button_06.png",
         [this](CCMenuItemSpriteExtra*) {
@@ -64,7 +65,7 @@ bool DownloaderPopup::init(std::vector<std::string> modIDs) {
         });
 
         co_return geode::queueInMainThread([this, result = std::move(result)] {
-            this->setButtons(makeVector<PopupExtra::ButtonConfig>(PopupExtra::ButtonConfig{
+            this->setButtons(object_collab_utils::makeVector<PopupExtra::ButtonConfig>(PopupExtra::ButtonConfig{
                 "ok",
                 "GJ_button_01.png",
                 [this](CCMenuItemSpriteExtra* sprite) {

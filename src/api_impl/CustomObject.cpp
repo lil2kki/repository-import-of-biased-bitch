@@ -55,7 +55,7 @@ Result<ObjectVectors> CustomObjectInterface::createObjectVectorsFromString(std::
         if (key == 1 && !customLevelData.isDefaulted()) {
             GEODE_UNWRAP_INTO(const int objectID, utils::numFromString<int>(properties[i + 1]));
             const AllocationsRegister& allocations = customLevelData.getAllocations();
-            const auto& entry = allocations.find(objectID);
+            const auto entry = allocations.find(objectID);
 
             if (entry == allocations.end()) {
                 return Err(fmt::format("Unknown object allocation ID {}", objectID));

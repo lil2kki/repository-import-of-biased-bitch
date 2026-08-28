@@ -273,7 +273,7 @@ namespace object_collab {
         void setTriggerTextProperty(size_t property, cocos2d::CCPoint offset = { 0, 0 }, float scale = 0.5f) requires std::derived_from<T, EffectGameObject> {
             const CustomProperties& properties = this->getCustomProperties();
 
-            if (auto entry = properties.find(property); entry != properties.end()) {
+            if (const auto entry = properties.find(property); entry != properties.end()) {
                 CustomObjectInterface::setTriggerTextProperty(property);
                 this->updateTriggerText(entry->second->getStringValue(this), offset, scale);
                 this->setTriggerTextPropertyOffset(std::move(offset));
@@ -406,7 +406,7 @@ namespace object_collab {
             }
 
             for (auto& [key, property] : properties) {
-                if (auto entry = foundProperties.find(key); entry == foundProperties.end()) {
+                if (const auto entry = foundProperties.find(key); entry == foundProperties.end()) {
                     property->applyDefault(this);
                 } else {
                     property->applyFromString(this, entry->second);
@@ -458,7 +458,7 @@ namespace object_collab {
         bool updateProperty(size_t property, std::string_view value) override {
             const CustomProperties& customProperties = this->getCustomProperties();
 
-            if (auto entry = customProperties.find(property); entry == customProperties.end()) {
+            if (const auto entry = customProperties.find(property); entry == customProperties.end()) {
                 return false;
             } else {
                 entry->second->applyFromString(this, value);

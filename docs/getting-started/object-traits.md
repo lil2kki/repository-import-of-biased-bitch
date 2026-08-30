@@ -21,7 +21,7 @@ An object has 2 different kinds of trait systems. general behavior traits and ge
 | `NormalGravityPortal`  | An object which sets the gravity back to normal on touch.                              | `EffectGameObject`     | `activatedByPlayer`                |
 | `ShipPortal`           | An object which turns the player into a ship on touch.                                 | `EffectGameObject`     | `activatedByPlayer`                |
 | `CubePortal`           | An object which turns the player into a cube on touch.                                 | `EffectGameObject`     | `activatedByPlayer`                |
-| `Decoration`           | An object with no hitbox.                                                              | `GameObject`           | N.A.                               | 
+| `Decoration`           | An object with no hitbox.                                                              | `GameObject`           | N.A.                               |
 | `YellowJumpPad`        | An object which gives the player a medium boost on touch.                              | `EffectGameObject`     | `activatedByPlayer`                |
 | `PinkJumpPad`          | An object which gives the player a small boost on touch.                               | `EffectGameObject`     | `activatedByPlayer`                |
 | `GravityPad`           | An object which flips the gravity on touch.                                            | `EffectGameObject`     | `activatedByPlayer`                |

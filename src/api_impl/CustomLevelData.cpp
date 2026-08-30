@@ -185,5 +185,5 @@ class $modify(GJBaseGameLayer) {
         ACTIVE = true;
 
         GJBaseGameLayer::~GJBaseGameLayer();
-    } 
+    }
 };

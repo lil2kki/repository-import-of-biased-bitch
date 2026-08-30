@@ -20,7 +20,7 @@ These are templates created to simplify making objects. The assets were original
       <a href="/Object-Collab/assets/templates/square/square.tiff">.tiff (Tagged Image)</a>
     </div>
   </div>
-  
+
   <div class="template">
     <h3>Spike</h3>
     <div class="template-block image">

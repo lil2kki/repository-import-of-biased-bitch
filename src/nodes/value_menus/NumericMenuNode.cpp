@@ -50,7 +50,7 @@ bool NumericMenuNode::init(const Selected& selected, Popup* popup, NumericMenu& 
                 } else if (max && value > max.value()) {
                     input->setString(utils::numToString(value = max.value()));
                 }
-                
+
                 onValue(value, selected, popup);
             }
         });

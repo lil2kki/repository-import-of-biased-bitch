@@ -11,7 +11,7 @@ Object-Collab comes with 2 ways of registering objects. Using the vanilla tabs a
 
 Vanilla tabs work based on the numeric tab ID Geometry Dash uses. Object-Collab provides the EditorTab enum to simplify the process of registering your objects under a specific tab.
 
-> :warning: Custom tabs take precedence over regular tabs. 
+> :warning: Custom tabs take precedence over regular tabs.
 
 ```cpp
 #include <smjs.object-collab/include/object_collab.hpp>

@@ -1,6 +1,6 @@
 [project]
 name = "Object Collab"
-version = "v0.6.1"
+version = "v0.6.2"
 repository = "https://github.com/SMJSProductions/Object-Collab"
 icon = "logo.png"
 

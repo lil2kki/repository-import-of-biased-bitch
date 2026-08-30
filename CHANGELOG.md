@@ -1,5 +1,11 @@
 # Object-Collab Changelog
 
+## v0.6.2
+
+- Improved compile times.
+- Fixed trait callbacks being assumed present.
+- Fixed a recursive loop in playShineEffect.
+
 ## v0.6.1
 
 - Fixed the cancel button breaking the compat popup.

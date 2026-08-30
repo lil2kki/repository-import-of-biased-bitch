@@ -31,9 +31,9 @@ std::vector<std::string_view> CustomObjectInterface::split(const std::string_vie
 }
 
 Result<ObjectVectors> CustomObjectInterface::createObjectVectorsFromString(std::string_view object) {
-    GJBaseGameLayer* baseGame = GJBaseGameLayer::get();
+    GJBaseGameLayer* gameLayer = GJBaseGameLayer::get();
     const std::vector<std::string_view> properties = CustomObjectInterface::split(object, ',');
-    const CustomLevelData& customLevelData = CustomLevelData::load(baseGame);
+    const CustomLevelData& customLevelData = CustomLevelData::load(gameLayer);
     // Rob OMFG use a map FFS
     // Yes this needs a size of 601, otherwise Rob will just offset hard to random memory with 0 bound checks... I wish I were kidding
     gd::vector<gd::string> values(601);
@@ -66,7 +66,7 @@ Result<ObjectVectors> CustomObjectInterface::createObjectVectorsFromString(std::
             values[key] = std::string(properties[i + 1]);
         }
 
-        exists[key] = baseGame;
+        exists[key] = gameLayer;
     }
 
     return Ok(std::make_pair(std::move(values), std::move(exists)));

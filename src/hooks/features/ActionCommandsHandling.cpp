@@ -11,7 +11,11 @@ void ActionCommandsModGJEffectManager::controlActionsForControlID(const int id, 
         if (groupCommandObject.m_controlID != id) continue;
 
         CUSTOM_OBJECT_IMPLEMENT(groupCommandObject.m_gameObject, CustomObjectInterface, custom, {
-            custom->getTraits().controlIDCommand(command);
+            const ObjectTraits& traits = custom->getTraits();
+
+            if (traits.hasControlIDCommand()) {
+                traits.controlIDCommand(command);
+            }
         });
     }
 }
@@ -21,7 +25,11 @@ void ActionCommandsModGJBaseGameLayer::controlTriggersInGroup(const int group, c
 
     for (GameObject* object : CCArrayExt<GameObject*>(this->getGroup(group))) {
         CUSTOM_OBJECT_IMPLEMENT(object, CustomObjectInterface, custom, {
-            custom->getTraits().objectGroupCommand(command);
+            const ObjectTraits& traits = custom->getTraits();
+
+            if (traits.hasObjectGroupCommand()) {
+                traits.objectGroupCommand(command);
+            }
         });
     }
 }

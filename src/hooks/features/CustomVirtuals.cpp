@@ -31,7 +31,13 @@ bool VirtualModGameObject::shouldLockX() {
 }
 
 void VirtualModGameObject::playShineEffect() {
-    CUSTOM_OBJECT_IMPLEMENT(this, CustomObjectInterface, custom, return custom->getTraits().playShineEffect([this]() { GameObject::playShineEffect(); }));
+    CUSTOM_OBJECT_IMPLEMENT(this, CustomObjectInterface, custom, {
+        const ObjectTraits& traits = custom->getTraits();
+
+        if (traits.hasPlayShineEffect()) {
+            return traits.playShineEffect([this]() { GameObject::playShineEffect(); });
+        }
+    });
 
     GameObject::playShineEffect();
 }

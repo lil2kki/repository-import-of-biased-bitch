@@ -31,11 +31,21 @@ bool VirtualModGameObject::shouldLockX() {
 }
 
 void VirtualModGameObject::playShineEffect() {
-    CUSTOM_OBJECT_IMPLEMENT(this, CustomObjectInterface, custom, {
+    static bool skipCheck = false;
+
+    if (skipCheck) {
+        skipCheck = false;
+
+        return GameObject::playShineEffect();
+    } else CUSTOM_OBJECT_IMPLEMENT(this, CustomObjectInterface, custom, {
         const ObjectTraits& traits = custom->getTraits();
 
         if (traits.hasPlayShineEffect()) {
-            return traits.playShineEffect([this]() { GameObject::playShineEffect(); });
+            return traits.playShineEffect([this]() {
+                skipCheck = true;
+
+                GameObject::playShineEffect();
+            });
         }
     });
 

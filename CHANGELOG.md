@@ -1,5 +1,9 @@
 # Object-Collab Changelog
 
+## v0.6.3
+
+- Fix the reliance on the editor tab API (thx Geode for the bad dependency system).
+
 ## v0.6.2
 
 - Improved compile times.

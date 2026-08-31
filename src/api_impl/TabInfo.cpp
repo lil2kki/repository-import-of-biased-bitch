@@ -3,7 +3,6 @@
 
 using namespace object_collab;
 using namespace geode::prelude;
-using namespace alpha::editor_tabs;
 
 struct TabInfo::Impl {
     std::string id;

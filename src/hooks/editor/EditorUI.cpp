@@ -1,5 +1,6 @@
 #include "EditorUI.hpp"
 #include <object_collab.hpp>
+#include <alphalaneous.editortab_api/include/EditorTabAPI.hpp>
 #include "../../nodes/EditorPopup.hpp"
 #include "../../utils/menuItemLocation.hpp"
 

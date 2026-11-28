@@ -88,28 +88,13 @@ struct matjson::Serialize<CustomLevelData> {
 
 static CustomLevelData ACTIVE;
 
-// TODO: Remove on ABI break
-const CustomLevelData& CustomLevelData::get() {
-    return CustomLevelData::load(GJBaseGameLayer::get());
-}
-
 const CustomLevelData& CustomLevelData::load(CCLayer* levelContainerLayer) {
     return ACTIVE.isDefaulted() ? ACTIVE = level_storage::getSavedValue<CustomLevelData>(levelContainerLayer, SAVE_KEY) : ACTIVE;
-}
-
-// TODO: Remove on ABI break
-const CustomLevelData& CustomLevelData::reset() {
-    static CustomLevelData MOCK = true;
-
-    return MOCK;
 }
 
 Value& CustomLevelData::raw(CCLayer* levelContainerLayer) {
     return level_storage::getSaveContainer(levelContainerLayer, Mod::get())[SAVE_KEY];
 }
-
-// TODO: Remove on ABI break
-void CustomLevelData::clear(LevelEditorLayer* editorLayer) {}
 
 void CustomLevelData::save(LevelEditorLayer* editorLayer, std::span<CustomObjectInterface*> customObjects) {
     if (!editorLayer) return;

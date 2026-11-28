@@ -2,12 +2,15 @@
 
 #include <Geode/Geode.hpp>
 #include "dll.hpp"
+#include "SimpleGameObject.hpp"
 
 namespace object_collab {
     /// @param original A callback to the original method.
     using OnPlayShineEffect = geode::Function<void(geode::Function<void()> original)>;
     /// @param command The action command sent to the object.
     using OnActionCommand = geode::Function<void(GJActionCommand command)>;
+    using AlternativeObjects = std::vector<std::string>;
+    using AlternativeFactory = geode::Function<AlternativeObjects(LevelEditorLayer* editorLayer)>;
 
     class OBJC_API_DLL ObjectTraits {
         struct Impl;
@@ -113,6 +116,7 @@ namespace object_collab {
             [[nodiscard]] Builder&& onControlIDCommand(OnActionCommand onActionCommand) &&;
             /// @param onActionCommand Executes when a command was sent to the owned object group (e.g. Stop).
             [[nodiscard]] Builder&& onObjectGroupCommand(OnActionCommand onActionCommand) &&;
+            [[nodiscard]] Builder&& vanillaAlternative(AlternativeFactory alternativeFactory) &&;
             [[nodiscard]] ObjectTraits build() &&;
 
         };
@@ -152,5 +156,8 @@ namespace object_collab {
         [[nodiscard]] bool hasObjectGroupCommand() const;
         void objectGroupCommand(GJActionCommand command) const;
         [[nodiscard]] const OnActionCommand& getObjectGroupCommand() const;
+        [[nodiscard]] bool hasVanillaAlternative() const;
+        AlternativeObjects vanillaAlternative(LevelEditorLayer* editorLayer) const;
+        [[nodiscard]] const AlternativeFactory& getVanillaAlternative() const;
     };
 }

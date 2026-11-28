@@ -35,9 +35,9 @@ Result<ObjectVectors> CustomObjectInterface::createObjectVectorsFromString(std::
     const std::vector<std::string_view> properties = CustomObjectInterface::split(object, ',');
     const CustomLevelData& customLevelData = CustomLevelData::load(gameLayer);
     // Rob OMFG use a map FFS
-    // Yes this needs a size of 601, otherwise Rob will just offset hard to random memory with 0 bound checks... I wish I were kidding
-    gd::vector<gd::string> values(601);
-    gd::vector<void*> exists(601);
+    // Yes this needs a size of 606, otherwise Rob will just offset hard to random memory with 0 bound checks... I wish I were kidding
+    std::vector<std::string> values(606);
+    std::vector<void*> exists(606);
 
     // Why is there an odd amount of entries?
     if (properties.size() % 2 != 0) {

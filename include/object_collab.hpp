@@ -10,6 +10,7 @@
 #include "ObjectInfo.hpp"
 #include "ObjectTraits.hpp"
 #include "Property.hpp"
+#include "SimpleGameObject.hpp"
 #include "TabInfo.hpp"
 
 #define CUSTOM_OBJECT_IMPLEMENT(sourceVar, type, customVar, ...) \

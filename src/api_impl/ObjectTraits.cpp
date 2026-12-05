@@ -26,6 +26,7 @@ struct ObjectTraits::Impl {
     OnPlayShineEffect onPlayShineEffect = nullptr;
     OnActionCommand onControlIDCommand = nullptr;
     OnActionCommand onObjectGroupCommand = nullptr;
+    AlternativeFactory vanillaAlternative = nullptr;
 };
 
 BUILDER(ObjectTraits);
@@ -48,6 +49,7 @@ SAME_NAME_BOOL_FIELD(ObjectTraits, usesSpecialAnimation);
 CALLBACK_FIELD(ObjectTraits, OnPlayShineEffect, onPlayShineEffect, playShineEffect, PlayShineEffect, void, Function<void()>, original);
 CALLBACK_FIELD(ObjectTraits, OnActionCommand, onControlIDCommand, controlIDCommand, ControlIDCommand, void, GJActionCommand, command);
 CALLBACK_FIELD(ObjectTraits, OnActionCommand, onObjectGroupCommand, objectGroupCommand, ObjectGroupCommand, void, GJActionCommand, command);
+CALLBACK_FIELD(ObjectTraits, AlternativeFactory, vanillaAlternative, vanillaAlternative, VanillaAlternative, AlternativeObjects, LevelEditorLayer*, editorLayer);
 __FIELD_SETTER__(ObjectTraits, bool, isSpeedObject, isSpeedObject);
 
 bool ObjectTraits::isSpeedObject() const {

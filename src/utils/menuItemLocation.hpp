@@ -24,15 +24,14 @@ namespace object_collab_utils {
                     menuItem = static_cast<CreateMenuItem*>(node);
                 }
 
-                if (std::holds_alternative<std::string>(after)) {
-                    #ifdef GEODE_IS_ANDROID
-                        return std::string(menuItem->m_spriteFileName) == std::get<std::string>(after);
-                    #else
-                        return menuItem->m_spriteFileName == std::get<std::string>(after);
-                    #endif
-                } else {
-                    return menuItem->m_objectID == std::get<int>(after);
-                }
+                return std::visit(makeVisitor{
+                    [menuItem](int afterID) {
+                        return menuItem->m_objectID == afterID;
+                    },
+                    [menuItem](const std::string_view afterSprite) {
+                        return menuItem->m_spriteFileName == afterSprite;
+                    }
+                }, after);
             });
 
             return where == nodes.end() ? nodes.begin() : where + 1;

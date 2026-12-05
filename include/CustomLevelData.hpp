@@ -16,22 +16,12 @@ namespace object_collab {
 
         std::unique_ptr<Impl> m_impl;
     public:
-        /// @deprecated Since 0.6.0. Use CustomLevelData::load(cocos2d::CCLayer*).
-        /// Gets the currently active custom level data.
-        [[deprecated("Use CustomLevelData::load(cocos2d::CCLayer*)")]] [[nodiscard]] static const CustomLevelData& get();
         /// Loads the custom level data from a level and stores the state.
         /// @param levelContainerLayer The layer to extract the data from.
         static const CustomLevelData& load(cocos2d::CCLayer* levelContainerLayer);
-        /// @deprecated Since 0.6.0.
-        /// Resets the current active custom level data to the default state without overwriting the save of any level.
-        [[deprecated]] static const CustomLevelData& reset();
         /// Gets the raw custom level data object of a level.
         /// @param levelContainerLayer The layer to extract the data from.
         [[nodiscard]] static matjson::Value& raw(cocos2d::CCLayer* levelContainerLayer);
-        /// @deprecated Since 0.6.0.
-        /// Clears the custom level data object from a level.
-        /// @param editorLayer The layer to write the data to.
-        [[deprecated]] static void clear(LevelEditorLayer* editorLayer);
         /// Saves the current active custom level data object into the level.
         /// @param editorLayer The layer to write the data to.
         /// @param customObjects The custom objects owned by the level.

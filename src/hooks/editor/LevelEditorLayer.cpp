@@ -1,6 +1,6 @@
 #include "LevelEditorLayer.hpp"
 #include <object_collab.hpp>
-#include <alphalaneous.level-storage-api/include/LevelStorageAPI.hpp>
+#include <alphalaneous.level-storage-api/LevelStorageAPI.hpp>
 
 using namespace object_collab::prelude;
 using namespace geode::prelude;
